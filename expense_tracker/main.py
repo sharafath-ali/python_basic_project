@@ -1,7 +1,12 @@
 """Command-line and interactive entry point for the Expense Tracker."""
 
 import argparse
+import sys
 from pathlib import Path
+
+# Allow running `python main.py` directly as well as `python -m expense_tracker.main`.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from expense_tracker.storage import DEFAULT_DATA_FILE, load_expenses, save_expenses
 from expense_tracker.tracker import add_expense, delete_expense, summarize_expenses
